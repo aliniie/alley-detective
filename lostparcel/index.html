@@ -1364,5 +1364,46 @@
   }catch(e){}
 </script>
 
+<!-- 프로그램 종료 안내 (2026-12) : 페이지 전체를 덮는 종료 화면 -->
+<script>
+(function(){
+  var T={
+    ko:{t:'잃어버린 소포 프로그램이<br>종료되었습니다',b:'함께해 주신 모든 분들께 진심으로 감사드립니다.<br>2027년에는 또 다른 재미있는 야외 방탈출 프로그램으로 찾아뵙겠습니다.<br>다음 소식은 아래 페이지에서 확인해 주세요.',a:'다움의 부산 야외 방탈출 소식 보기 →',s:'커뮤니케이션 다움 드림'},
+    en:{t:'The Lost Parcel program<br>has ended',b:'Thank you to everyone who took part.<br>In 2027, we will be back with another fun outdoor escape game.<br>Please visit our page below for the latest news.',a:'See Dawoom\'s Busan outdoor escape games →',s:'Dawoom Communications Team'},
+    ja:{t:'「失われた小包」プログラムは<br>終了しました',b:'ご参加くださったすべての皆さまに心より感謝申し上げます。<br>2027年は、また新しい楽しい野外脱出ゲームでお会いしましょう。<br>最新情報は下のページをご覧ください。',a:'Dawoom（다움）の釜山 野外脱出ゲームを見る →',s:'Dawoom コミュニケーションチーム'},
+    'zh-Hans':{t:'《遗失的包裹》项目<br>已经结束',b:'衷心感谢每一位参与的朋友。<br>2027年，我们将带来另一款有趣的户外密室逃脱项目。<br>最新消息请访问下方页面。',a:'查看 Dawoom（다움）的釜山户外密室逃脱 →',s:'Dawoom 传播团队 敬上'},
+    'zh-Hant':{t:'《遺失的包裹》專案<br>已經結束',b:'衷心感謝每一位參與的朋友。<br>2027年，我們將帶來另一款有趣的戶外密室逃脫專案。<br>最新消息請造訪下方頁面。',a:'查看 Dawoom（다움）的釜山戶外密室逃脫 →',s:'Dawoom 傳播團隊 敬上'}
+  };
+  function pick(){
+    var l='';
+    try{ l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('demoLang')||localStorage.getItem('busan_lang')||''; }catch(e){}
+    l=(l||navigator.language||'ko').toLowerCase();
+    if(l.indexOf('ja')===0) return 'ja';
+    if(l.indexOf('en')===0) return 'en';
+    if(l.indexOf('zh')===0) return /tw|hk|mo|hant/.test(l)?'zh-Hant':'zh-Hans';
+    return 'ko';
+  }
+  function show(){
+    var d=T[pick()], st=document.createElement('style');
+    st.textContent='#closedOverlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#07090F;color:#DCE6F5;font-family:"Presentation","Noto Sans KR",system-ui,sans-serif;text-align:center;overflow:auto}'
+      +'#closedOverlay .box{width:100%;max-width:420px;background:#0E1521;border:1px solid #2A4070;border-radius:16px;padding:36px 26px 28px;box-shadow:0 16px 48px rgba(0,0,0,.45)}'
+      +'#closedOverlay .ico{font-size:44px;margin-bottom:14px}'
+      +'#closedOverlay h1{font-size:22px;line-height:1.4;margin:0 0 16px;color:#6BA3E3;font-weight:800;word-break:keep-all}'
+      +'#closedOverlay p{font-size:14.5px;line-height:1.85;margin:0;color:#B7C6DE;word-break:keep-all}'
+      +'#closedOverlay a{display:block;margin-top:24px;padding:14px 8px;border-radius:10px;background:#4D85C9;color:#fff;font-weight:700;font-size:15px;text-decoration:none}'
+      +'#closedOverlay a:hover{background:#6BA3E3}'
+      +'#closedOverlay small{display:block;margin-top:16px;font-size:12px;color:#6A7E9E}';
+    document.head.appendChild(st);
+    var o=document.createElement('div');
+    o.id='closedOverlay'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true');
+    o.innerHTML='<div class="box"><div class="ico" aria-hidden="true">📦</div><h1>'+d.t+'</h1><p>'+d.b+'</p>'
+      +'<a href="https://escape.dawoom.io/?lang='+pick()+'" target="_top" rel="noopener">'+d.a+'</a><small>'+d.s+'</small></div>';
+    Array.prototype.forEach.call(document.body.children,function(c){ if(c!==o) c.setAttribute('inert',''); });
+    document.body.appendChild(o);
+    document.documentElement.style.overflow='hidden';
+  }
+  if(document.body) show(); else document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 </body>
 </html>
