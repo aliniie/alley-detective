@@ -261,6 +261,38 @@
     line-height: 1.7;
   }
 
+  /* ── 종료 안내 ── */
+  .end-notice {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border-hover);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 4px;
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+
+  .end-title {
+    font-family: 'SchoolSafetyRoundedSmile', 'Presentation', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    margin-bottom: 10px;
+  }
+
+  .end-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    word-break: keep-all;
+  }
+
+  .end-sign {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
   /* ── CARDS ── */
   .card-list {
     display: flex;
@@ -858,7 +890,11 @@
   <header class="header">
     <div class="eyebrow">Urban Escape Program</div>
     <h1 class="header-title" data-i18n-html="headTitle">부산을 무대로 한<br><span>방탈출</span> 프로그램</h1>
-    <p class="header-desc" data-i18n-html="headDesc">도시 곳곳을 탐험하는 몰입형 야외 방탈출 시리즈<br>링크를 통해 예약 및 정보를 확인하세요.</p>
+    <div class="end-notice" role="status">
+      <div class="end-title" data-i18n="endTitle">모든 프로그램이 종료되었습니다</div>
+      <p class="end-body" data-i18n-html="endBody">참여해 주신 모든 분들께 진심으로 감사드립니다.<br>2027년에는 더욱 업그레이드된 야외 방탈출 프로그램으로 다시 찾아뵙겠습니다.</p>
+      <p class="end-sign" data-i18n="sign">커뮤니케이션 다움 드림</p>
+    </div>
   </header>
 
   <ul class="card-list" role="list" style="list-style:none; padding:0;">
@@ -873,7 +909,7 @@
           <div class="card-title" data-i18n="c1Title">소막마을 대탐험</div>
           <div class="card-sub" data-i18n="c1Sub">부산 소막마을 일원</div>
         </div>
-        <span class="card-stamp">SOLD OUT</span>
+        <span class="card-stamp" data-i18n="stampEnd">종료</span>
         <span class="card-arrow" aria-hidden="true">→</span>
       </div>
     </li>
@@ -888,25 +924,24 @@
           <div class="card-title" data-i18n="c2Title">부산대자율상권 방탈출 : 골목 탐정단</div>
           <div class="card-sub" data-i18n="c2Sub">부산대 자율상권 일원 · 프롤로그</div>
         </div>
-        <span class="card-stamp">SOLD OUT</span>
+        <span class="card-stamp" data-i18n="stampEnd">종료</span>
         <span class="card-arrow" aria-hidden="true">→</span>
       </div>
-      <button type="button" class="quick-btn" id="detailBtn" style="width:100%;border:0;cursor:pointer">프로그램 상세 정보 보기</button>
     </li>
 
     <!-- 3. 피란수도 -->
     <li>
-      <a class="card" href="https://escape.dawoom.io/lostparcel/" data-i18n-aria="c3Title" aria-label="피란수도 부산 : 잃어버린 소포 프롤로그">
+      <div class="card card--disabled" aria-disabled="true" tabindex="0">
         <span class="card-number">03</span>
         <div class="card-icon" aria-hidden="true">📦</div>
         <div class="card-body">
-          <span class="card-tag card-tag--open">10.8.~12.4.</span>
+          <span class="card-tag card-tag--sold">10.8.~12.4.</span>
           <div class="card-title" data-i18n="c3Title">피란수도 부산 : 잃어버린 소포</div>
           <div class="card-sub" data-i18n="c3Sub">부산 피란수도 유산 일원 · 프롤로그</div>
         </div>
+        <span class="card-stamp" data-i18n="stampEnd">종료</span>
         <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="quick-btn" href="https://booking.naver.com/booking/5/bizes/1747798" data-href-intl="https://escape.dawoom.io/lostparcel/reserve/" target="_blank" rel="noopener" data-i18n="book">프롤로그 없이 바로 예약하기 →</a>
+      </div>
     </li>
 
   </ul>
@@ -1001,6 +1036,9 @@
         c3Title: '피란수도 부산 : 잃어버린 소포', c3Sub: '부산 피란수도 유산 일원 · 프롤로그',
         book: '프롤로그 없이 바로 예약하기 →',
         book2: '추가 오픈! 지금 예약하기 →', stamp2: '마지막 찬스',
+        stampEnd: '종료',
+        endTitle: '모든 프로그램이 종료되었습니다',
+        endBody: '참여해 주신 모든 분들께 진심으로 감사드립니다.<br>2027년에는 더욱 업그레이드된 야외 방탈출 프로그램으로 다시 찾아뵙겠습니다.',
         footer: '도시와 사람을 잇는 로컬 콘텐츠, 다움',
         pTitle: '추가 티켓 오픈!',
         p1: '날씨가 더 추워지기 전에, 티켓을 넉넉히 추가했어요.',
@@ -1020,6 +1058,9 @@
         c3Title: 'Sites of the Busan Wartime Capital: The Lost Parcel', c3Sub: 'Around the Sites of the Busan Wartime Capital · Prologue',
         book: 'Skip the prologue — Book now →',
         book2: 'More tickets added! Book now →', stamp2: 'LAST CHANCE',
+        stampEnd: 'ENDED',
+        endTitle: 'All programs have ended',
+        endBody: 'Thank you to everyone who took part.<br>In 2027, we will be back with an even more upgraded outdoor escape game.',
         footer: 'Local content connecting cities and people — Dawoom',
         pTitle: 'Outdoor Escape Game<br>Sold Out &amp; Additional Booking Notice',
         p1: 'This is Dawoom, connecting cities and people through local content.',
@@ -1049,6 +1090,9 @@
         c3Title: '釜山の避難首都遺産：失われた小包', c3Sub: '釜山の避難首都遺産一帯 · プロローグ',
         book: 'プロローグなしで今すぐ予約 →',
         book2: '追加オープン！今すぐ予約 →', stamp2: 'ラストチャンス',
+        stampEnd: '終了',
+        endTitle: 'すべてのプログラムは終了しました',
+        endBody: 'ご参加くださったすべての皆さまに心より感謝申し上げます。<br>2027年は、さらにパワーアップした野外脱出ゲームでお会いしましょう。',
         footer: '都市と人をつなぐローカルコンテンツ、Dawoom（다움）',
         pTitle: '野外脱出ゲームプログラム<br>完売および追加予約のご案内',
         p1: '都市と人をつなぐローカルコンテンツ、Dawoom（다움）です。',
@@ -1078,6 +1122,9 @@
         c3Title: '釜山战时首都遗址：遗失的包裹', c3Sub: '釜山战时首都遗址一带 · 序章',
         book: '跳过序章，直接预约 →',
         book2: '追加开放！立即预约 →', stamp2: '最后机会',
+        stampEnd: '已结束',
+        endTitle: '所有项目均已结束',
+        endBody: '衷心感谢每一位参与的朋友。<br>2027年，我们将带来全新升级的户外密室逃脱项目，期待再会。',
         footer: '连接城市与人的在地内容，Dawoom（다움）',
         pTitle: '户外密室逃脱项目<br>售罄及追加预约通知',
         p1: '我们是连接城市与人的在地内容品牌——Dawoom（다움）。',
@@ -1107,6 +1154,9 @@
         c3Title: '釜山戰時首都遺址：遺失的包裹', c3Sub: '釜山戰時首都遺址一帶 · 序章',
         book: '跳過序章，直接預約 →',
         book2: '追加開放！立即預約 →', stamp2: '最後機會',
+        stampEnd: '已結束',
+        endTitle: '所有專案均已結束',
+        endBody: '衷心感謝每一位參與的朋友。<br>2027年，我們將帶來全新升級的戶外密室逃脫專案，期待再會。',
         footer: '連結城市與人的在地內容，Dawoom（다움）',
         pTitle: '戶外密室逃脫專案<br>售罄及追加預約通知',
         p1: '我們是連結城市與人的在地內容品牌——Dawoom（다움）。',
@@ -1265,7 +1315,6 @@
       detail.classList.remove('is-open');
       detail.hidden = true;
     }
-    document.getElementById('detailBtn').addEventListener('click', openDetail);
     document.getElementById('detail-close').addEventListener('click', closeDetail);
     detail.addEventListener('click', function (e) { if (e.target === detail) closeDetail(); });
     var popup = document.getElementById('notice');
@@ -1296,7 +1345,7 @@
     // 검색 로봇은 브라우저 언어 추측을 건너뛰어, 기본 주소를 항상 한국어로 저장하게 함
     var isBot = /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent);
     applyLang(urlLang() || savedLang || (isBot ? 'ko' : detectLang()));
-    if (!hidden && curLang === 'ko') open();
+    // 모든 프로그램 종료 — 추가 티켓 팝업은 더 이상 띄우지 않음
 
     document.getElementById('notice-close').addEventListener('click', close);
     document.getElementById('notice-hide').addEventListener('click', function () {
